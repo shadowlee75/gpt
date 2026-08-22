@@ -4,125 +4,56 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light" />
-    <meta
-      name="description"
-      content="같은 브라우저에 게시글을 저장하는 간단한 로컬 게시판"
-    />
+    <meta name="description" content="Cloudflare D1에 게시글을 저장하는 간단한 게시판" />
     <title>간단 게시판</title>
     <link rel="stylesheet" href="styles.css" />
     <script src="app.js" defer></script>
   </head>
   <body>
-    <button id="skip-link" class="skip-link" type="button">
-      글 작성으로 바로가기
-    </button>
-
+    <button id="skip-link" class="skip-link" type="button">글 작성으로 바로가기</button>
     <main class="app-shell">
       <header class="hero">
         <div class="hero__mark" aria-hidden="true">B</div>
         <div>
-          <p class="eyebrow">MY LOCAL BOARD</p>
+          <p class="eyebrow">MY BOARD</p>
           <h1>간단 게시판</h1>
-          <p class="hero__description">
-            짧은 생각을 남겨 보세요. 작성한 글은 이 브라우저에 저장됩니다.
-          </p>
+          <p class="hero__description">작성한 글은 Cloudflare D1 데이터베이스에 저장됩니다.</p>
         </div>
       </header>
-
-      <p
-        id="app-status"
-        class="status-message"
-        role="status"
-        aria-live="polite"
-        aria-atomic="true"
-      ></p>
-
+      <p id="app-status" class="status-message" role="status" aria-live="polite" aria-atomic="true"></p>
       <div id="list-view">
         <section class="panel composer" aria-labelledby="composer-title">
           <div class="section-heading">
-            <div>
-              <p class="section-kicker">WRITE</p>
-              <h2 id="composer-title">새 글 작성</h2>
-            </div>
-            <span id="storage-badge" class="local-badge">로컬 저장</span>
+            <div><p class="section-kicker">WRITE</p><h2 id="composer-title">새 글 작성</h2></div>
+            <span id="storage-badge" class="local-badge">D1 연결 중</span>
           </div>
-
           <form id="post-form" novalidate>
             <div class="field-group">
               <label for="post-title">제목</label>
-              <input
-                id="post-title"
-                name="title"
-                type="text"
-                autocomplete="off"
-                aria-describedby="title-error"
-                placeholder="제목을 입력하세요"
-                required
-              />
+              <input id="post-title" name="title" type="text" maxlength="120" autocomplete="off" aria-describedby="title-error" placeholder="제목을 입력하세요" required />
               <p id="title-error" class="field-error" hidden></p>
             </div>
-
             <div class="field-group">
               <label for="post-content">내용</label>
-              <textarea
-                id="post-content"
-                name="content"
-                rows="6"
-                aria-describedby="content-error"
-                placeholder="내용을 자유롭게 작성하세요"
-                required
-              ></textarea>
+              <textarea id="post-content" name="content" rows="6" maxlength="10000" aria-describedby="content-error" placeholder="내용을 자유롭게 작성하세요" required></textarea>
               <p id="content-error" class="field-error" hidden></p>
             </div>
-
             <div class="form-footer">
-              <p class="storage-note">
-                서버로 전송되지 않고 현재 브라우저에만 보관됩니다.
-              </p>
-              <button class="primary-button" type="submit">
-                <span>게시글 등록</span>
-                <span aria-hidden="true">→</span>
-              </button>
+              <p class="storage-note">등록한 글은 모든 방문자에게 보이며 Cloudflare D1에 저장됩니다.</p>
+              <button class="primary-button" type="submit"><span>게시글 등록</span><span aria-hidden="true">→</span></button>
             </div>
           </form>
-
         </section>
-
         <section class="board-section" aria-labelledby="board-title">
-          <div class="board-heading">
-            <div>
-              <p class="section-kicker">BOARD</p>
-              <h2 id="board-title" tabindex="-1">게시글</h2>
-            </div>
-            <p id="post-count" class="post-count" aria-live="polite">총 0개</p>
-          </div>
-
-          <p id="empty-state" class="empty-state">
-            <span class="empty-state__icon" aria-hidden="true">✦</span>
-            <strong>아직 작성된 글이 없습니다.</strong>
-            <span>첫 번째 이야기를 남겨 보세요.</span>
-          </p>
-
+          <div class="board-heading"><div><p class="section-kicker">BOARD</p><h2 id="board-title" tabindex="-1">게시글</h2></div><p id="post-count" class="post-count" aria-live="polite">총 0개</p></div>
+          <p id="empty-state" class="empty-state"><span class="empty-state__icon" aria-hidden="true">✦</span><strong>아직 작성된 글이 없습니다.</strong><span>첫 번째 이야기를 남겨 보세요.</span></p>
           <ul id="post-list" class="post-list" aria-label="게시글 목록"></ul>
         </section>
       </div>
-
       <section id="detail-view" class="detail-section" aria-labelledby="detail-title" hidden>
         <a id="back-to-list" class="back-link" href="#">← 목록으로 돌아가기</a>
-
-        <article id="detail-card" class="detail-card">
-          <p class="section-kicker">POST DETAIL</p>
-          <h2 id="detail-title" class="detail-title" tabindex="-1"></h2>
-          <p id="detail-content" class="detail-content"></p>
-          <footer class="detail-card__footer">
-            <time id="detail-time" class="detail-time"></time>
-          </footer>
-        </article>
-
-        <div id="detail-not-found" class="detail-not-found" tabindex="-1" hidden>
-          <h2 id="detail-not-found-title">게시글을 찾을 수 없습니다.</h2>
-          <p>삭제되었거나 주소가 올바르지 않을 수 있습니다.</p>
-        </div>
+        <article id="detail-card" class="detail-card"><p class="section-kicker">POST DETAIL</p><h2 id="detail-title" class="detail-title" tabindex="-1"></h2><p id="detail-content" class="detail-content"></p><footer class="detail-card__footer"><time id="detail-time" class="detail-time"></time></footer></article>
+        <div id="detail-not-found" class="detail-not-found" tabindex="-1" hidden><h2 id="detail-not-found-title">게시글을 찾을 수 없습니다.</h2><p>삭제되었거나 주소가 올바르지 않을 수 있습니다.</p></div>
       </section>
     </main>
   </body>

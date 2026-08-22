@@ -1,0 +1,19 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "gptlee",
+  "main": "worker.js",
+  "compatibility_date": "2026-08-22",
+  "assets": {
+    "directory": ".",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "my-board-db",
+      "database_id": "8331fcfd-340d-4c30-80c3-f9f2e1861ee0",
+      "migrations_dir": "migrations"
+    }
+  ]
+}

@@ -5,8 +5,9 @@ desktop.ini
 .vscode/
 .idea/
 
-# 의존성 및 빌드 산출물
+# 의존성, 로컬 개발 상태, 빌드 산출물
 node_modules/
+.wrangler/
 dist/
 build/
 
