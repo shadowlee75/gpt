@@ -12,7 +12,7 @@
     {
       "binding": "DB",
       "database_name": "my-board-db",
-      "database_id": "8331fcfd-340d-4c30-80c3-f9f2e1861ee0",
+      "database_id": "ecf7df7c-8446-40e3-875e-39a99af0b0a0",
       "migrations_dir": "migrations"
     }
   ]
