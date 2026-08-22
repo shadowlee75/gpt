@@ -1,0 +1,16 @@
+# 운영체제와 편집기 파일
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# 의존성 및 빌드 산출물
+node_modules/
+dist/
+build/
+
+# 로컬 환경 설정과 민감정보
+.env
+.env.*
+!.env.example
